@@ -56,7 +56,7 @@ jobs:
         if: steps.cfg.outputs.enabled == 'true'
         continue-on-error: true
         timeout-minutes: 25
-        uses: alibaba/open-code-review@7e5ce06c88de5ce81df5dc4f24e2e485b517fae8 # v1.13.10
+        uses: alibaba/open-code-review@d924178d2637413fbf924d138922a59a778c2c5a # v1.14.12
         with:
           llm_url: ${{ secrets.OCR_LLM_URL }}
           llm_auth_token: ${{ secrets.OCR_LLM_AUTH_TOKEN }}
