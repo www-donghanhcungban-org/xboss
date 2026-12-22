@@ -23,6 +23,7 @@ npm run gate -- --test --build    # trước khi mở PR: thêm test + build
 ## Bước 2 — Soát diff theo Definition of Done (`git diff origin/main...HEAD`)
 
 Những điều máy không bắt được:
+   - **SHOULD** Khi diff chạm mã công cụ, hook, README hoặc `framework/` của khung X-Templates (repo khung, hay bản cài `.xtemplates/` ở dự án đích): chạy `<XT> blueprint-status BLUEPRINT.md --strict --run` (`<XT>` = `python3 scripts/xt.py` ở repo khung, `python3 .xtemplates/scripts/xt.py` ở dự án đích) **trước khi đẩy**. Đạt = exit 0 của lệnh này: không còn MUST mở, không còn `Kiểm:` đỏ ở mục đã tick, không miễn trừ sai; MUST mở hay `Kiểm:` đỏ không do diff của bạn gây ra thì ghi tên mục vào báo cáo thay vì sửa lan. Lệnh này chạy cả bộ lệnh `Kiểm:` của blueprint nên mất vài phút — chạy một lần ở nền (không chờ bằng `pgrep -f`, `LOOP-HARNESS-034`), không lặp theo từng commit. Ngay trước `gh pr create`/`ready`: `git fetch origin` + gộp nhánh đích, và sau cổng commit đỏ `git add` lại mọi tệp rồi `git show --stat HEAD` trước `push` (`WF-GIT-021`).
 
 - [ ] Route mới: `getCurrentUser()` → 401, `CAN`/`canTouchTask`, `force-dynamic` (check:route-perms
       chỉ bắt route GHI).
