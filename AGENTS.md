@@ -85,3 +85,9 @@ Dùng `/factory <yêu cầu>` để mở hoặc tiếp tục một vòng sản p
 Trong lúc viết mã, chạy `npm run dev` để Next.js nạp lại thay đổi và
 `node --import tsx --test --watch tests/<tên>.test.ts` để lặp một test liên quan.
 Khi mở PR, dùng mẫu của XBoss và các lệnh kiểm ở mục Verification.
+
+## Luật bổ sung từ khung 3.48.0
+
+- **Quét PR mở** (`LOOP-STOP-032`): khi số hiệu PR vừa mở chia hết cho 5 (hoặc đã vượt một bội của 5 chưa quét), chạy `git fetch origin` và `gh pr list --state open` một lần, xử lý tuần tự từ số nhỏ nhất bằng `python3 .xtemplates/scripts/xt.py pr next --pr <N>`; không sửa nội dung PR của người khác.
+- **Kỷ luật đẩy và chờ nền** (`WF-GIT-021`, `LOOP-HARNESS-034`): gộp nhánh đích ngay trước khi mở PR; sau cổng commit đỏ thì `git add` lại rồi kiểm `git show --stat HEAD` trước khi đẩy; chờ việc nền bằng PID hoặc `run_in_background`, không dùng `pgrep -f`.
+- Luật riêng của dự án ở trên thắng khi khác với mục này.
